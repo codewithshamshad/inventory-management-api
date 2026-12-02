@@ -15,10 +15,11 @@ from app.schemas import (
 
 from app.database import SessionLocal, engine, get_db
 from sqlalchemy.orm import Session
-from app.dependencies import pagination
+from app.dependencies import pagination,get_current_user
 from app import models
 
 router=APIRouter()
+
 
 @router.get("/items", response_model=list[ItemView])
 def get_items(
@@ -28,6 +29,7 @@ def get_items(
     order: SortOrder = SortOrder.asc,
     data=Depends(pagination),
     db: Session = Depends(get_db),
+    current_user: models.User = Depends(get_current_user),
 ):
     skip = data["skip"]
     limit = data["limit"]

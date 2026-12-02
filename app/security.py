@@ -16,12 +16,13 @@ password_hash = PasswordHash.recommended()
 oauth2_scheme = OAuth2PasswordBearer(
     tokenUrl="/users/login"
 )
-def get_current_user(token: str = Depends(oauth2_scheme)):
+
+def get_current_user_id(token: str = Depends(oauth2_scheme)):
     credentials_exception = HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,detail="Could not validate credentials", headers={"WWW-Authenticate": "Bearer"})
     try:
         payload = jwt.decode(token, SECRET_KEY,algorithms=[ALGORITHM])
         user_id=payload.get("sub")
-        if user_id:
+        if user_id is None:
             raise credentials_exception
         return int(user_id)
 
