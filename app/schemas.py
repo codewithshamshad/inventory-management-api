@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr
 from enum import StrEnum
 from pydantic import ConfigDict
 
@@ -81,3 +81,16 @@ class SortBy(StrEnum):
 class SortOrder(StrEnum):
     asc = "asc"
     desc = "desc"
+
+class UserCreate(BaseModel):
+    email: EmailStr
+    password: str
+
+class UserView(BaseModel):
+    id: int
+    email: EmailStr
+
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str

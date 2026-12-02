@@ -42,3 +42,8 @@ class Group(Base):
     name: Mapped[str] = mapped_column(String(100), nullable=False)
     items: Mapped[List["Item"]] = relationship(back_populates="group")
 
+class User(Base):
+    __tablename__ = "users"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    email: Mapped[str] = mapped_column(String(100), nullable=False,unique=True)
+    hashed_password: Mapped[str] = mapped_column(String)
