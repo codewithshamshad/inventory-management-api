@@ -15,7 +15,7 @@ from app.schemas import (
 
 from app.database import SessionLocal, engine, get_db
 from sqlalchemy.orm import Session
-from app.dependencies import pagination,get_current_user
+from app.dependencies import pagination,get_current_user,require_admin
 from app import models
 
 router=APIRouter()
@@ -135,7 +135,8 @@ def patch_item(
 @router.delete("/items/{item_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_item(
     item_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: models.User = Depends(require_admin),
 ):
     stmt = select(models.Item).where(
         models.Item.id == item_id

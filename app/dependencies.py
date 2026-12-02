@@ -1,4 +1,4 @@
-from fastapi import Query, Depends
+from fastapi import Query, Depends, HTTPException,status
 from sqlalchemy.orm import Session
 from app.security import get_current_user_id
 from app.database import get_db
@@ -16,3 +16,7 @@ def get_current_user(user_id:int = Depends(get_current_user_id),db:Session=Depen
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,detail="User not found",headers={"WWW-Authenticate":"Bearer"})
     return user
 
+def require_admin(current_user:User = Depends(get_current_user)):
+    if current_user.role != "admin":
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN,detail="You are not allowed to perform this action")
+    return current_user

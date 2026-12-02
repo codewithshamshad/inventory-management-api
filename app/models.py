@@ -47,3 +47,4 @@ class User(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     email: Mapped[str] = mapped_column(String(100), nullable=False,unique=True)
     hashed_password: Mapped[str] = mapped_column(String)
+    role:Mapped[str] = mapped_column(String,default="user",nullable=False)
